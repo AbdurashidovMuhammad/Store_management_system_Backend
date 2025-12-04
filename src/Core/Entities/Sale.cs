@@ -5,8 +5,8 @@ namespace Core.Entities;
 public class Sale
 {
     public int Id { get; set; }
-    public int User_Id { get; set; }
-    public int Customer_Id { get; set; }
+    public int UserId { get; set; }
+    public int CustomerId { get; set; }
     public decimal Total_Amount { get; set; }
     public decimal Paid_Amount { get; set; }
     public decimal Debt_Amount { get; set; }

@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DataAccess.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20251203112750_Initial")]
+    [Migration("20251204090330_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -72,6 +72,33 @@ namespace DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Elektronika"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Kiyim-kechak"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Oziq-ovqat"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Maishiy texnika"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Sport va faoliyat"
+                        });
                 });
 
             modelBuilder.Entity("Core.Entities.Customer", b =>
@@ -83,23 +110,33 @@ namespace DataAccess.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Address")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Phone")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<decimal>("Total_Debt")
                         .HasColumnType("numeric");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("UserId");
+
                     b.ToTable("Customers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Total_Debt = 0m,
+                            UserId = 1
+                        });
                 });
 
             modelBuilder.Entity("Core.Entities.Payment", b =>
@@ -155,9 +192,8 @@ namespace DataAccess.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Category_Id")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<int>("Category_Id")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("Created_At")
                         .HasColumnType("timestamp with time zone");
@@ -352,6 +388,14 @@ namespace DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Suppliers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Contact = "+998901234567",
+                            Name = "Default Supplier"
+                        });
                 });
 
             modelBuilder.Entity("Core.Entities.User", b =>
@@ -386,9 +430,32 @@ namespace DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Created_At = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@store.com",
+                            Name = "Admin",
+                            Password_Hash = "$2a$12$eYjMxNW91guA.M6aUqy4weUjAukIm9.q79xvp2eCVpggKC.zONipm",
+                            Role = 1,
+                            Updated_At = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Core.Entities.Audit_Log", b =>
+                {
+                    b.HasOne("Core.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Core.Entities.Customer", b =>
                 {
                     b.HasOne("Core.Entities.User", "User")
                         .WithMany()
@@ -449,7 +516,7 @@ namespace DataAccess.Migrations
                         .IsRequired();
 
                     b.HasOne("Core.Entities.Purchase", "Purchase")
-                        .WithMany()
+                        .WithMany("Purchase_Items")
                         .HasForeignKey("PurchaseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -495,6 +562,11 @@ namespace DataAccess.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("Sale");
+                });
+
+            modelBuilder.Entity("Core.Entities.Purchase", b =>
+                {
+                    b.Navigation("Purchase_Items");
                 });
 #pragma warning restore 612, 618
         }

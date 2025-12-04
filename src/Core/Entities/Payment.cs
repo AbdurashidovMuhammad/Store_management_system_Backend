@@ -3,8 +3,8 @@
 public class Payment
 {
     public int Id { get; set; }
-    public int Customer_Id { get; set; }
-    public int Sale_Id { get; set; }
+    public int CustomerId { get; set; }
+    public int SaleId { get; set; }
     public decimal Amount { get; set; }
     public DateTime Payment_Date { get; set; }
     public string Note { get; set; }

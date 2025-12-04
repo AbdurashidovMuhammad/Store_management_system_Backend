@@ -3,8 +3,8 @@
 public class Sale_Item
 {
     public int Id { get; set; }
-    public int Sale_Id { get; set; }
-    public int Product_Id { get; set; }
+    public int SaleId { get; set; }
+    public int ProductId { get; set; }
     public int Quantity { get; set; }
     public decimal Unit_Price { get; set; }
     public decimal Total_Price { get; set; }
