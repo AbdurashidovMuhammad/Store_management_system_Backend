@@ -56,6 +56,7 @@ public class SaleService : ISaleService
             decimal totalAmount = 0;
             var saleItems = new List<Sale_Item>();
 
+            // Har bir mahsulot bo'yicha tekshirish va hisoblash
             foreach (var item in model.Items)
             {
                 // Mahsulot mavjudligini tekshirish
@@ -87,6 +88,7 @@ public class SaleService : ISaleService
                         new[] { $"Mahsulot '{product.Name}' narxi noto'g'ri" });
                 }
 
+                // Har bir mahsulot uchun jami narxni hisoblash
                 decimal totalPrice = item.Quantity * unitPrice;
                 totalAmount += totalPrice;
 
@@ -107,7 +109,7 @@ public class SaleService : ISaleService
             // 4. Qarz summasini hisoblash
             decimal debtAmount = totalAmount - model.Paid_Amount;
 
-            // Agar qarz manfiy bo'lsa, xatolik qaytarish
+            // Agar to'lov jami summasidan katta bo'lsa, xatolik qaytarish
             if (debtAmount < 0)
             {
                 await transaction.RollbackAsync();

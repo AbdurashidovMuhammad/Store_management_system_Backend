@@ -38,7 +38,7 @@ public class PurchaseService : IPurchaseService
                     new[] { "Yetkazib beruvchi topilmadi" });
             }
 
-            // 2. Umumiy summani hisoblash
+            // 2. Umumiy xarid summasini hisoblash
             decimal totalCost = 0;
             foreach (var item in model.Items)
             {

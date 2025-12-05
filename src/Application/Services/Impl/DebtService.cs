@@ -47,10 +47,10 @@ public class DebtService : IDebtService
                 .OrderBy(p => p.Payment_Date)
                 .ToListAsync();
 
-            // Tranzaksiyalar ro'yxatini yaratish
+            // Sotuvlar va to'lovlarni bitta ro'yxatga birlashtirish
             var transactions = new List<DebtTransactionModel>();
 
-            // Sotuvlarni tranzaksiyalarga qo'shish
+            // Faqat qarzdor sotuvlarni qo'shish
             foreach (var sale in sales)
             {
                 if (sale.Debt_Amount > 0)
@@ -69,7 +69,7 @@ public class DebtService : IDebtService
                 }
             }
 
-            // To'lovlarni tranzaksiyalarga qo'shish
+            // Qarz to'lovlarini qo'shish
             foreach (var payment in payments)
             {
                 transactions.Add(new DebtTransactionModel
@@ -184,7 +184,7 @@ public class DebtService : IDebtService
             // 7. Mijoz umumiy qarzini kamaytirish
             customer.Total_Debt -= model.Amount;
 
-            // Agar qarz manfiy bo'lib qolsa, 0 ga tenglashtirish
+            // Xavfsizlik: qarz manfiy bo'lmasligi kerak
             if (customer.Total_Debt < 0)
             {
                 customer.Total_Debt = 0;

@@ -4,12 +4,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Persistence;
 
+// Asosiy database context - barcha jadvallar bilan ishlaydi
 public class DatabaseContext : DbContext
 {
     public DatabaseContext(DbContextOptions options) : base(options)
     {
     }
 
+    // Database jadvallari (DbSet lar)
     public DbSet<Sale_Item> Sale_Items { get; set; }
     public DbSet<Sale> Sales { get; set; }
     public DbSet<Payment> Payments { get; set; }
@@ -23,19 +25,21 @@ public class DatabaseContext : DbContext
     public DbSet<Purchase_Item> Purchase_Items { get; set; }
 
 
+    // Database model yaratilayotganda qo'shimcha konfiguratsiyalar
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // Entity Configuration larni avtomatik yuklash
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(DatabaseContext).Assembly);
 
-        // Seed default admin user
+        // Boshlang'ich admin user yaratish (Password: Admin@123)
         modelBuilder.Entity<User>().HasData(
             new User
             {
                 Id = 1,
                 Name = "Admin",
                 Email = "admin@store.com",
-                // Password: Admin@123
                 Password_Hash = BCrypt.Net.BCrypt.HashPassword("Admin@123", workFactor: 12),
                 Role = Role.Admin,
                 Created_At = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc),
@@ -43,7 +47,7 @@ public class DatabaseContext : DbContext
             }
         );
 
-        // Seed default admin customer
+        // Admin uchun customer yaratish
         modelBuilder.Entity<Customer>().HasData(
             new Customer
             {
@@ -53,7 +57,7 @@ public class DatabaseContext : DbContext
             }
         );
 
-        // Seed default supplier
+        // Standart yetkazib beruvchi yaratish
         modelBuilder.Entity<Supplier>().HasData(
             new Supplier
             {
@@ -63,7 +67,7 @@ public class DatabaseContext : DbContext
             }
         );
 
-        // Seed categories
+        // Asosiy kategoriyalarni yaratish
         modelBuilder.Entity<Category>().HasData(
             new Category { Id = 1, Name = "Elektronika" },
             new Category { Id = 2, Name = "Kiyim-kechak" },

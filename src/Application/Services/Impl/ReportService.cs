@@ -39,26 +39,26 @@ public class ReportService : IReportService
                 .Where(p => p.Purchase_Date >= startDate && p.Purchase_Date <= endDate)
                 .ToListAsync();
 
-            // Umumiy sotilgan mahsulotlar miqdorini hisoblash
+            // Oy davomida sotilgan jami mahsulotlar miqdori
             var saleIds = sales.Select(s => s.Id).ToList();
             decimal totalQuantitySold = await _context.Sale_Items
                 .Where(si => saleIds.Contains(si.SaleId))
                 .SumAsync(si => si.Quantity);
 
-            // Umumiy daromadni hisoblash
+            // Oy davomida olingan jami daromad
             decimal totalRevenue = sales.Sum(s => s.Total_Amount);
 
-            // Umumiy xarajatni hisoblash
+            // Oy davomida qilingan jami xarajat
             decimal totalExpenses = purchases.Sum(p => p.Total_Cost);
 
-            // Sof foydani hisoblash
+            // Sof foyda = daromad - xarajat
             decimal netProfit = totalRevenue - totalExpenses;
 
-            // To'langan va qarz summalarini hisoblash
+            // Naqd to'lovlar va qarzlar
             decimal totalPaidAmount = sales.Sum(s => s.Paid_Amount);
             decimal totalDebtAmount = sales.Sum(s => s.Debt_Amount);
 
-            // O'rtacha sotuv summasini hisoblash
+            // Bitta sotuvning o'rtacha summasi
             decimal averageSaleAmount = sales.Any() ? totalRevenue / sales.Count : 0;
 
             var report = new MonthlyReportModel
@@ -96,7 +96,7 @@ public class ReportService : IReportService
             var startDate = new DateTime(year, month, 1, 0, 0, 0, DateTimeKind.Utc);
             var endDate = startDate.AddMonths(1).AddTicks(-1);
 
-            // Oydagi eng ko'p sotilgan mahsulotlarni hisoblash
+            // Mahsulotlarni guruhlash va eng ko'p sotiganlarini topish
             var topProducts = await _context.Sale_Items
                 .Include(si => si.Sale)
                 .Include(si => si.Product)
@@ -230,14 +230,15 @@ public class ReportService : IReportService
                 })
                 .ToListAsync();
 
-            // Har bir mahsulot uchun hisobot yaratish
+            // Har bir mahsulot uchun stok va sotuv ma'lumotlarini birlashtirish
             var report = products.Select(p =>
             {
+                // Bu mahsulotning oylik sotuvini topish
                 var sales = monthlySales.FirstOrDefault(ms => ms.ProductId == p.Id);
                 decimal monthlySoldQuantity = sales?.TotalQuantity ?? 0;
                 decimal monthlyRevenue = sales?.TotalRevenue ?? 0;
 
-                // Sof foydani hisoblash (sotish narxi - xarid narxi)
+                // Har bir sotilgan mahsulotdan qancha foyda kelganini hisoblash
                 decimal monthlyProfit = monthlySoldQuantity * (p.Sell_Price - p.Buy_Price);
 
                 return new ProductStockSalesModel
