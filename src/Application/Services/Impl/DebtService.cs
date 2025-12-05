@@ -88,7 +88,7 @@ public class DebtService : IDebtService
             // Tranzaksiyalarni sana bo'yicha tartiblash
             transactions = transactions.OrderBy(t => t.Date).ToList();
 
-            // Oxirgi to'lov muddatini aniqlash (eng eski qarzning sanasi)
+            // Oxirgi to'lov muddatini aniqlash 
             DateTime? lastDueDate = sales
                 .Where(s => s.Debt_Amount > 0)
                 .OrderBy(s => s.Sale_Date)
@@ -229,7 +229,7 @@ public class DebtService : IDebtService
     {
         try
         {
-            // Faqat qarzdor mijozlarni olish (Total_Debt > 0)
+            // Faqat qarzdor mijozlarni olish 
             var debtors = await _context.Customers
                 .Include(c => c.User)
                 .Where(c => c.Total_Debt > 0)

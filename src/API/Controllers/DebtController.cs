@@ -20,10 +20,7 @@ public class DebtController : ControllerBase
         _debtService = debtService;
     }
 
-    /// <summary>
-    /// Barcha qarzdor mijozlar ro'yxatini olish
-    /// </summary>
-    /// <returns>Qarzdor mijozlar ro'yxati</returns>
+    // Barcha qarzdor mijozlar ro'yxatini olish
     [HttpGet("debtors")]
     public async Task<IActionResult> GetAllDebtors()
     {
@@ -36,11 +33,7 @@ public class DebtController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Bitta mijozning qarz ma'lumotlarini olish
-    /// </summary>
-    /// <param name="id">Mijoz ID</param>
-    /// <returns>Mijozning qarz ma'lumotlari va tranzaksiyalar tarixi</returns>
+    // Bitta mijozning qarz ma'lumotlarini olish
     [HttpGet("{id}/debts")]
     public async Task<IActionResult> GetCustomerDebts([FromRoute] int id)
     {
@@ -53,12 +46,7 @@ public class DebtController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Mijoz qarziga to'lov kiritish
-    /// </summary>
-    /// <param name="id">Mijoz ID</param>
-    /// <param name="model">To'lov ma'lumotlari</param>
-    /// <returns>To'lov natijasi</returns>
+    // Mijoz qarziga to'lov kiritish
     [HttpPost("{id}/payments")]
     public async Task<IActionResult> CreatePayment(
         [FromRoute] int id,

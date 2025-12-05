@@ -21,11 +21,7 @@ public class UserController : ControllerBase
         _userService = userService;
     }
 
-    /// <summary>
-    /// Admin yaratish
-    /// </summary>
-    /// <param name="model">Admin ma'lumotlari</param>
-    /// <returns>Yaratilgan admin ning ID si</returns>
+    // Admin yaratish
     [HttpPost("register/admin")]
     public async Task<IActionResult> RegisterAdmin([FromBody] UserCreateModel model)
     {
@@ -40,11 +36,7 @@ public class UserController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Manager yaratish
-    /// </summary>
-    /// <param name="model">Manager ma'lumotlari</param>
-    /// <returns>Yaratilgan manager ning ID si</returns>
+    // Manager yaratish
     [HttpPost("register/manager")]
     public async Task<IActionResult> RegisterManager([FromBody] UserCreateModel model)
     {
@@ -59,11 +51,7 @@ public class UserController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Cashier yaratish
-    /// </summary>
-    /// <param name="model">Cashier ma'lumotlari</param>
-    /// <returns>Yaratilgan cashier ning ID si</returns>
+    // Cashier yaratish
     [HttpPost("register/cashier")]
     public async Task<IActionResult> RegisterCashier([FromBody] UserCreateModel model)
     {
@@ -78,11 +66,7 @@ public class UserController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Login qilish (barcha rollar uchun)
-    /// </summary>
-    /// <param name="model">Login ma'lumotlari (email va parol)</param>
-    /// <returns>Access token va Refresh token</returns>
+    // Login qilish (barcha rollar uchun)
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] UserLoginModel model)
     {
@@ -114,16 +98,25 @@ public class UserController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// User ID bo'yicha userni olish
-    /// </summary>
-    /// <param name="id">User ID</param>
-    /// <returns>User ma'lumotlari</returns>
+    // User ID bo'yicha userni olish
     [HttpGet("{id}")]
     [Authorize]
     public async Task<IActionResult> GetUserById([FromRoute] int id)
     {
         var result = await _userService.GetUserByIdAsync(id);
+
+        if (!result.Succeeded)
+            return BadRequest(result);
+
+        return Ok(result);
+    }
+
+    // Barcha customerlarni olish
+    [HttpGet("customers")]
+    [Authorize]
+    public async Task<IActionResult> GetAllCustomers()
+    {
+        var result = await _userService.GetAllCustomersAsync();
 
         if (!result.Succeeded)
             return BadRequest(result);

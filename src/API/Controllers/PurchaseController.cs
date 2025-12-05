@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace API.Controllers;
 
 /// <summary>
-/// Xarid (omborga mahsulot qo'shish) bilan bog'liq API endpointlar
+/// Xarid bilan bog'liq API endpointlar
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
@@ -20,11 +20,7 @@ public class PurchaseController : ControllerBase
         _purchaseService = purchaseService;
     }
 
-    /// <summary>
-    /// Yangi xarid yaratish (omborga mahsulot qo'shish)
-    /// </summary>
-    /// <param name="model">Xarid ma'lumotlari</param>
-    /// <returns>Yaratilgan xarid ma'lumotlari</returns>
+    // Yangi xarid yaratish 
     [HttpPost]
     [Authorize(Roles = "Admin,Manager")]
     public async Task<IActionResult> CreatePurchase([FromBody] PurchaseCreateModel model)
@@ -43,10 +39,7 @@ public class PurchaseController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Barcha xaridlar ro'yxatini olish
-    /// </summary>
-    /// <returns>Xaridlar ro'yxati</returns>
+    // Barcha xaridlar ro'yxatini olish
     [HttpGet]
     [Authorize(Roles = "Admin,Manager")]
     public async Task<IActionResult> GetAllPurchases()
@@ -59,11 +52,7 @@ public class PurchaseController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// ID bo'yicha bitta xaridni olish
-    /// </summary>
-    /// <param name="id">Xarid ID</param>
-    /// <returns>Xarid ma'lumotlari</returns>
+    // ID bo'yicha bitta xaridni olish
     [HttpGet("{id}")]
     [Authorize(Roles = "Admin,Manager")]
     public async Task<IActionResult> GetPurchaseById([FromRoute] int id)

@@ -28,7 +28,7 @@ public class SaleService : ISaleService
 
         try
         {
-            // 1. Sotuvchi (User) mavjudligini tekshirish
+            // 1. Sotuvchi mavjudligini tekshirish
             var seller = await _context.Users
                 .FirstOrDefaultAsync(u => u.Id == model.User_Id);
 
@@ -107,7 +107,7 @@ public class SaleService : ISaleService
             // 4. Qarz summasini hisoblash
             decimal debtAmount = totalAmount - model.Paid_Amount;
 
-            // Agar qarz manfiy bo'lsa (ortiqcha to'langan), xatolik qaytarish
+            // Agar qarz manfiy bo'lsa, xatolik qaytarish
             if (debtAmount < 0)
             {
                 await transaction.RollbackAsync();

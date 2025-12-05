@@ -119,7 +119,7 @@ public class PurchaseService : IPurchaseService
     {
         try
         {
-            // Barcha xaridlarni database dan olish (Supplier va Purchase_Items bilan birga)
+            // Barcha xaridlarni database dan olish 
             var purchases = await _context.Purchases
                 .Include(p => p.Supplier)
                 .Include(p => p.Purchase_Items)
@@ -168,7 +168,7 @@ public class PurchaseService : IPurchaseService
     {
         try
         {
-            // ID bo'yicha xaridni database dan topish (Supplier va Purchase_Items bilan birga)
+            // ID bo'yicha xaridni database dan topish 
             var purchase = await _context.Purchases
                 .Include(p => p.Supplier)
                 .Include(p => p.Purchase_Items)

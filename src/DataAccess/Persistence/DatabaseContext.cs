@@ -1,11 +1,6 @@
-﻿using BCrypt.Net;
-using Core.Entities;
+﻿using Core.Entities;
 using Core.Enums;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Design;
-using Microsoft.Extensions.Configuration;
-using System;
-using System.Reflection;
 
 namespace DataAccess.Persistence;
 

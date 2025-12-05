@@ -18,11 +18,7 @@ public class EnumController : ControllerBase
         _enumService = enumService;
     }
 
-    /// <summary>
-    /// Barcha o'lchov birliklarini olish (Unit enum)
-    /// GET /api/enums/units
-    /// </summary>
-    /// <returns>O'lchov birliklari ro'yxati</returns>
+    // Barcha o'lchov birliklarini olish 
     [HttpGet("units")]
     [AllowAnonymous]
     public IActionResult GetUnits()
@@ -35,11 +31,7 @@ public class EnumController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Barcha foydalanuvchi rollarini olish (Role enum)
-    /// GET /api/enums/roles
-    /// </summary>
-    /// <returns>Rollar ro'yxati</returns>
+    // Barcha foydalanuvchi rollarini olish 
     [HttpGet("roles")]
     [Authorize(Roles = "Admin")]
     public IActionResult GetRoles()
@@ -52,11 +44,7 @@ public class EnumController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Barcha to'lov usullarini olish (Payment_Method enum)
-    /// GET /api/enums/payment-methods
-    /// </summary>
-    /// <returns>To'lov usullari ro'yxati</returns>
+    // Barcha to'lov usullarini olish 
     [HttpGet("payment-methods")]
     [Authorize]
     public IActionResult GetPaymentMethods()

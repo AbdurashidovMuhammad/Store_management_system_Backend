@@ -19,11 +19,7 @@ public class ProductController : ControllerBase
         _productService = productService;
     }
 
-    /// <summary>
-    /// Barcha mahsulotlarni olish
-    /// GET /api/products
-    /// </summary>
-    /// <returns>Mahsulotlar ro'yxati</returns>
+    // Barcha mahsulotlarni olish
     [HttpGet]
     [Authorize]
     public async Task<IActionResult> GetAllProducts()
@@ -36,12 +32,7 @@ public class ProductController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// ID bo'yicha mahsulotni olish
-    /// GET /api/products/{id}
-    /// </summary>
-    /// <param name="id">Mahsulot ID</param>
-    /// <returns>Mahsulot ma'lumotlari</returns>
+    // ID bo'yicha mahsulotni olish
     [HttpGet("{id}")]
     [Authorize]
     public async Task<IActionResult> GetProductById([FromRoute] int id)
@@ -54,12 +45,7 @@ public class ProductController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Yangi mahsulot yaratish
-    /// POST /api/products
-    /// </summary>
-    /// <param name="model">Yangi mahsulot ma'lumotlari</param>
-    /// <returns>Yaratilgan mahsulot</returns>
+    // Yangi mahsulot yaratish
     [HttpPost]
     [Authorize(Roles = "Admin,Manager")]
     public async Task<IActionResult> CreateProduct([FromBody] ProductCreateModel model)
@@ -75,13 +61,7 @@ public class ProductController : ControllerBase
         return CreatedAtAction(nameof(GetProductById), new { id = result.Result.Id }, result);
     }
 
-    /// <summary>
-    /// Mahsulotni yangilash
-    /// PUT /api/products/{id}
-    /// </summary>
-    /// <param name="id">Mahsulot ID</param>
-    /// <param name="model">Yangilangan mahsulot ma'lumotlari</param>
-    /// <returns>Yangilangan mahsulot</returns>
+    // Mahsulotni yangilash
     [HttpPut("{id}")]
     [Authorize(Roles = "Admin,Manager")]
     public async Task<IActionResult> UpdateProduct([FromRoute] int id, [FromBody] ProductUpdateModel model)
@@ -97,12 +77,7 @@ public class ProductController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Mahsulotni o'chirish
-    /// DELETE /api/products/{id}
-    /// </summary>
-    /// <param name="id">Mahsulot ID</param>
-    /// <returns>O'chirish natijasi</returns>
+    // Mahsulotni o'chirish
     [HttpDelete("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteProduct([FromRoute] int id)

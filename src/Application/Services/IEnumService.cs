@@ -8,18 +8,12 @@ namespace Application.Services;
 /// </summary>
 public interface IEnumService
 {
-    /// <summary>
-    /// Barcha Unit (o'lchov birligi) qiymatlarini olish
-    /// </summary>
+    // Barcha Unit (o'lchov birligi) qiymatlarini olish
     ApiResult<List<EnumValueModel>> GetUnits();
 
-    /// <summary>
-    /// Barcha Role (foydalanuvchi rollari) qiymatlarini olish
-    /// </summary>
+    // Barcha Role qiymatlarini olish
     ApiResult<List<EnumValueModel>> GetRoles();
 
-    /// <summary>
-    /// Barcha Payment_Method (to'lov usullari) qiymatlarini olish
-    /// </summary>
+    // Barcha Payment_Method qiymatlarini olish
     ApiResult<List<EnumValueModel>> GetPaymentMethods();
 }

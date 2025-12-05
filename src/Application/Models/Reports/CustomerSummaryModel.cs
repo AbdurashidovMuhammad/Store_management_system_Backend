@@ -5,48 +5,30 @@ namespace Application.Models.Reports;
 /// </summary>
 public class CustomerSummaryModel
 {
-    /// <summary>
-    /// Xaridor ID raqami
-    /// </summary>
+    // Xaridor ID raqami
     public int CustomerId { get; set; }
 
-    /// <summary>
-    /// Xaridor ismi
-    /// </summary>
+    // Xaridor ismi
     public string CustomerName { get; set; }
 
-    /// <summary>
-    /// Xaridor telefon raqami
-    /// </summary>
+    // Xaridor telefon raqami
     public string? CustomerPhone { get; set; }
 
-    /// <summary>
-    /// Oydagi umumiy sotuvlar summasi
-    /// </summary>
+    // Oydagi umumiy sotuvlar summasi
     public decimal TotalSalesAmount { get; set; }
 
-    /// <summary>
-    /// Oydagi to'langan summa
-    /// </summary>
+    // Oydagi to'langan summa
     public decimal TotalPaidAmount { get; set; }
 
-    /// <summary>
-    /// Oydagi qarz summasi
-    /// </summary>
+    // Oydagi qarz summasi
     public decimal MonthlyDebtAmount { get; set; }
 
-    /// <summary>
-    /// Jami qarz (oydagi + oldingi qarzlar)
-    /// </summary>
+    //Jami qarz 
     public decimal TotalDebt { get; set; }
 
-    /// <summary>
-    /// Oydagi sotuvlar soni
-    /// </summary>
+    // Oydagi sotuvlar soni
     public int SalesCount { get; set; }
 
-    /// <summary>
-    /// Oxirgi sotuv sanasi
-    /// </summary>
+    // Oxirgi sotuv sanasi
     public DateTime? LastSaleDate { get; set; }
 }

@@ -18,11 +18,7 @@ public class CategoryController : ControllerBase
         _categoryService = categoryService;
     }
 
-    /// <summary>
-    /// Barcha kategoriyalarni olish
-    /// GET /api/categories
-    /// </summary>
-    /// <returns>Kategoriyalar ro'yxati</returns>
+    // Barcha kategoriyalarni olish
     [HttpGet]
     [Authorize]
     public async Task<IActionResult> GetAllCategories()
@@ -35,12 +31,7 @@ public class CategoryController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// ID bo'yicha kategoriyani olish
-    /// GET /api/categories/{id}
-    /// </summary>
-    /// <param name="id">Kategoriya ID</param>
-    /// <returns>Kategoriya ma'lumotlari</returns>
+    // ID bo'yicha kategoriyani olish
     [HttpGet("{id}")]
     [Authorize]
     public async Task<IActionResult> GetCategoryById([FromRoute] int id)

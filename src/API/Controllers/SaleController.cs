@@ -20,11 +20,7 @@ public class SaleController : ControllerBase
         _saleService = saleService;
     }
 
-    /// <summary>
-    /// Yangi sotuv yaratish
-    /// </summary>
-    /// <param name="model">Sotuv ma'lumotlari</param>
-    /// <returns>Yaratilgan sotuv ma'lumotlari</returns>
+    // Yangi sotuv yaratish
     [HttpPost]
     public async Task<IActionResult> CreateSale([FromBody] SaleCreateModel model)
     {
@@ -64,11 +60,7 @@ public class SaleController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// ID bo'yicha bitta sotuvni olish
-    /// </summary>
-    /// <param name="id">Sotuv ID</param>
-    /// <returns>Sotuv ma'lumotlari</returns>
+    // ID bo'yicha bitta sotuvni olish
     [HttpGet("{id}")]
     public async Task<IActionResult> GetSaleById([FromRoute] int id)
     {

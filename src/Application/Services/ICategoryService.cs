@@ -8,13 +8,9 @@ namespace Application.Services;
 /// </summary>
 public interface ICategoryService
 {
-    /// <summary>
-    /// Barcha kategoriyalarni olish
-    /// </summary>
+    // Barcha kategoriyalarni olish
     Task<ApiResult<List<CategoryResponseModel>>> GetAllCategoriesAsync();
 
-    /// <summary>
-    /// ID bo'yicha kategoriyani olish
-    /// </summary>
+    // ID bo'yicha kategoriyani olish
     Task<ApiResult<CategoryResponseModel>> GetCategoryByIdAsync(int id);
 }

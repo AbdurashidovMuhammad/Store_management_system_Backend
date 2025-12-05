@@ -31,7 +31,7 @@ public class JwtTokenHandler : IJwtTokenHandler
     }
 
     /// <summary>
-    /// Access token yaratish (User ma'lumotlari bilan)
+    /// Access token yaratish 
     /// </summary>
     public string GenerateAccessToken(User user, string refreshToken)
     {

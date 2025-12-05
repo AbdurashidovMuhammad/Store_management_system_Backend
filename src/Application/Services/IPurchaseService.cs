@@ -8,18 +8,12 @@ namespace Application.Services;
 /// </summary>
 public interface IPurchaseService
 {
-    /// <summary>
-    /// Yangi xarid yaratish va ombordagi mahsulot miqdorini oshirish
-    /// </summary>
+    // Yangi xarid yaratish va ombordagi mahsulot miqdorini oshirish
     Task<ApiResult<PurchaseCreateResponseModel>> CreatePurchaseAsync(PurchaseCreateModel model);
 
-    /// <summary>
-    /// Barcha xaridlar ro'yxatini olish
-    /// </summary>
+    // Barcha xaridlar ro'yxatini olish
     Task<ApiResult<List<PurchaseResponseModel>>> GetAllPurchasesAsync();
 
-    /// <summary>
-    /// ID bo'yicha bitta xaridni olish
-    /// </summary>
+    // ID bo'yicha bitta xaridni olish
     Task<ApiResult<PurchaseResponseModel>> GetPurchaseByIdAsync(int purchaseId);
 }

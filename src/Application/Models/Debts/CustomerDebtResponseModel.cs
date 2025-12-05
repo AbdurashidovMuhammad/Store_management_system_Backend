@@ -5,33 +5,21 @@ namespace Application.Models.Debts;
 /// </summary>
 public class CustomerDebtResponseModel
 {
-    /// <summary>
-    /// Mijoz IDsi
-    /// </summary>
+    // Mijoz IDsi
     public int CustomerId { get; set; }
 
-    /// <summary>
-    /// Mijoz ismi
-    /// </summary>
+    // Mijoz ismi
     public string CustomerName { get; set; }
 
-    /// <summary>
-    /// Mijoz telefon raqami
-    /// </summary>
+    // Mijoz telefon raqami
     public string Phone { get; set; }
 
-    /// <summary>
-    /// Umumiy qarz miqdori
-    /// </summary>
+    // Umumiy qarz miqdori
     public decimal TotalDebt { get; set; }
 
-    /// <summary>
-    /// Oxirgi to'lov muddati (eng eski qarzning sanasi)
-    /// </summary>
+    // Oxirgi to'lov muddati 
     public DateTime? LastDueDate { get; set; }
 
-    /// <summary>
-    /// Qarz va to'lovlar tarixi
-    /// </summary>
+    // Qarz va to'lovlar tarixi
     public List<DebtTransactionModel> Transactions { get; set; } = new();
 }

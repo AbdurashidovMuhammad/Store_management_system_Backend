@@ -47,9 +47,6 @@ public static class AuthExtensions
                 ValidIssuer = jwtOptions.Issuer,
                 ValidAudience = jwtOptions.Audience,
                 IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey))
-
-                // RoleClaimType va NameClaimType ni o'rnatmasak, default qiymatlar ishlatiladi
-                // Default: ClaimTypes.Role va ClaimTypes.Name
             };
 
             // Debug: Xatoliklarni console ga chiqarish
@@ -57,17 +54,17 @@ public static class AuthExtensions
             {
                 OnAuthenticationFailed = context =>
                 {
-                    Console.WriteLine($"❌ Authentication Failed: {context.Exception.Message}");
+                    Console.WriteLine($" Authentication Failed: {context.Exception.Message}");
                     return Task.CompletedTask;
                 },
                 OnTokenValidated = context =>
                 {
-                    Console.WriteLine("✅ Token validated successfully");
+                    Console.WriteLine(" Token validated successfully");
                     return Task.CompletedTask;
                 },
                 OnChallenge = context =>
                 {
-                    Console.WriteLine($"⚠️ Challenge: {context.Error}, {context.ErrorDescription}");
+                    Console.WriteLine($" Challenge: {context.Error}, {context.ErrorDescription}");
                     return Task.CompletedTask;
                 }
             };

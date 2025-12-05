@@ -27,6 +27,7 @@ public class ProductService : IProductService
         {
             // Barcha mahsulotlarni database dan olish
             var products = await _context.Products
+                .Include(p => p.Category)
                 .OrderByDescending(p => p.Created_At)
                 .ToListAsync();
 
@@ -36,6 +37,7 @@ public class ProductService : IProductService
                 Id = p.Id,
                 Name = p.Name,
                 Category_Id = p.CategoryId,
+                Category_Name = p.Category?.Name,
                 Buy_Price = p.Buy_Price,
                 Sell_Price = p.Sell_Price,
                 Stock_Quantity = p.Stock_Quantity,
@@ -60,8 +62,9 @@ public class ProductService : IProductService
     {
         try
         {
-            // ID bo'yicha mahsulotni database dan topish
+            // ID bo'yicha mahsulotni database dan topish 
             var product = await _context.Products
+                .Include(p => p.Category)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
             if (product == null)
@@ -76,6 +79,7 @@ public class ProductService : IProductService
                 Id = product.Id,
                 Name = product.Name,
                 Category_Id = product.CategoryId,
+                Category_Name = product.Category?.Name,
                 Buy_Price = product.Buy_Price,
                 Sell_Price = product.Sell_Price,
                 Stock_Quantity = product.Stock_Quantity,
@@ -187,7 +191,7 @@ public class ProductService : IProductService
                     new[] { "Kategoriya topilmadi. Iltimos, mavjud kategoriyani tanlang" });
             }
 
-            // Boshqa mahsulotda xuddi shu nom mavjudmi tekshirish (o'zidan boshqa)
+            // Boshqa mahsulotda xuddi shu nom mavjudmi tekshirish
             var duplicateName = await _context.Products
                 .AnyAsync(p => p.Name == model.Name && p.Id != id);
 

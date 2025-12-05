@@ -19,13 +19,7 @@ public class ReportController : ControllerBase
         _reportService = reportService;
     }
 
-    /// <summary>
-    /// Oylik umumiy hisobot olish
-    /// GET /api/reports/monthly?year=2025&month=1
-    /// </summary>
-    /// <param name="year">Yil (masalan: 2025)</param>
-    /// <param name="month">Oy (1-12)</param>
-    /// <returns>Oylik hisobot ma'lumotlari</returns>
+    // Oylik umumiy hisobot olish
     [HttpGet("monthly")]
     public async Task<IActionResult> GetMonthlyReport([FromQuery] int year, [FromQuery] int month)
     {
@@ -50,14 +44,8 @@ public class ReportController : ControllerBase
         return BadRequest(result);
     }
 
-    /// <summary>
-    /// Eng ko'p sotilgan mahsulotlar ro'yxatini olish
-    /// GET /api/reports/top-products?year=2025&month=1&limit=10
-    /// </summary>
-    /// <param name="year">Yil (masalan: 2025)</param>
-    /// <param name="month">Oy (1-12)</param>
-    /// <param name="limit">Nechta mahsulot qaytarish kerak (default: 10)</param>
-    /// <returns>Eng ko'p sotilgan mahsulotlar ro'yxati</returns>
+    // Eng ko'p sotilgan mahsulotlar ro'yxatini olish
+    // GET /api/reports/top-products?year=2025&month=1&limit=10
     [HttpGet("top-products")]
     public async Task<IActionResult> GetTopProducts(
         [FromQuery] int year,
@@ -91,14 +79,7 @@ public class ReportController : ControllerBase
         return BadRequest(result);
     }
 
-    /// <summary>
-    /// Mijoz bo'yicha oylik sotuv xulosasini olish
-    /// GET /api/reports/customer-summary?customer_id=1&year=2025&month=1
-    /// </summary>
-    /// <param name="customer_id">Xaridor ID raqami</param>
-    /// <param name="year">Yil (masalan: 2025)</param>
-    /// <param name="month">Oy (1-12)</param>
-    /// <returns>Mijoz bo'yicha oylik xulosa</returns>
+    // Mijoz bo'yicha oylik sotuv xulosasini olish
     [HttpGet("customer-summary")]
     public async Task<IActionResult> GetCustomerSummary(
         [FromQuery] int customer_id,
@@ -132,13 +113,7 @@ public class ReportController : ControllerBase
         return BadRequest(result);
     }
 
-    /// <summary>
-    /// Barcha mahsulotlar bo'yicha stok va oylik sotuvlar hisobotini olish
-    /// GET /api/reports/product-stock-sales?year=2025&month=1
-    /// </summary>
-    /// <param name="year">Yil (masalan: 2025)</param>
-    /// <param name="month">Oy (1-12)</param>
-    /// <returns>Mahsulotlar bo'yicha stok va sotuvlar ma'lumotlari</returns>
+    // Barcha mahsulotlar bo'yicha stok va oylik sotuvlar hisobotini olish
     [HttpGet("product-stock-sales")]
     public async Task<IActionResult> GetProductStockSales(
         [FromQuery] int year,

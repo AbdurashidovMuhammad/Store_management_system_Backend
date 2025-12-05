@@ -8,28 +8,18 @@ namespace Application.Services;
 /// </summary>
 public interface IProductService
 {
-    /// <summary>
-    /// Barcha mahsulotlarni olish
-    /// </summary>
+    // Barcha mahsulotlarni olish
     Task<ApiResult<List<ProductGetModel>>> GetAllProductsAsync();
 
-    /// <summary>
-    /// ID bo'yicha mahsulotni olish
-    /// </summary>
+    // ID bo'yicha mahsulotni olish
     Task<ApiResult<ProductResponseModel>> GetProductByIdAsync(int id);
 
-    /// <summary>
-    /// Yangi mahsulot yaratish
-    /// </summary>
+    // Yangi mahsulot yaratish
     Task<ApiResult<ProductResponseModel>> CreateProductAsync(ProductCreateModel model);
 
-    /// <summary>
-    /// Mahsulotni yangilash
-    /// </summary>
+    // Mahsulotni yangilash
     Task<ApiResult<ProductResponseModel>> UpdateProductAsync(int id, ProductUpdateModel model);
 
-    /// <summary>
-    /// Mahsulotni o'chirish
-    /// </summary>
+    // Mahsulotni o'chirish
     Task<ApiResult<bool>> DeleteProductAsync(int id);
 }

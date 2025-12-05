@@ -1,4 +1,5 @@
 ﻿using Application.Models;
+using Application.Models.Customers;
 using Application.Models.Users;
 using Core.Enums;
 
@@ -9,33 +10,24 @@ namespace Application.Services;
 /// </summary>
 public interface IUserService
 {
-    /// <summary>
-    /// Admin yaratish
-    /// </summary>
+    // Admin yaratish
     Task<ApiResult<UserCreateResponseModel>> RegisterAdminAsync(UserCreateModel model);
 
-    /// <summary>
-    /// Manager yaratish
-    /// </summary>
+    // Manager yaratish
     Task<ApiResult<UserCreateResponseModel>> RegisterManagerAsync(UserCreateModel model);
 
-    /// <summary>
-    /// Cashier yaratish
-    /// </summary>
+    // Cashier yaratish
     Task<ApiResult<UserCreateResponseModel>> RegisterCashierAsync(UserCreateModel model);
 
-    /// <summary>
-    /// Login qilish (barcha rollar uchun)
-    /// </summary>
+    // Login qilish (barcha rollar uchun)
     Task<ApiResult<UserLoginResponseModel>> LoginAsync(UserLoginModel model);
 
-    /// <summary>
-    /// Rol bo'yicha userlarni olish
-    /// </summary>
+    // Rol bo'yicha userlarni olish
     Task<ApiResult<List<UserResponseModel>>> GetUsersByRoleAsync(Role role);
 
-    /// <summary>
-    /// User ID bo'yicha userni olish
-    /// </summary>
+    // User ID bo'yicha userni olish
     Task<ApiResult<UserGetModel>> GetUserByIdAsync(int userId);
+
+    // Barcha customerlarni olish
+    Task<ApiResult<List<CustomerResponseModel>>> GetAllCustomersAsync();
 }

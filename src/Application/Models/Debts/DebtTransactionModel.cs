@@ -7,49 +7,31 @@ namespace Application.Models.Debts;
 /// </summary>
 public class DebtTransactionModel
 {
-    /// <summary>
-    /// Tranzaksiya IDsi
-    /// </summary>
+    // Tranzaksiya IDsi
     public int Id { get; set; }
 
-    /// <summary>
-    /// Tranzaksiya turi (Sale yoki Payment)
-    /// </summary>
+    // Tranzaksiya turi 
     public TransactionType Type { get; set; }
 
-    /// <summary>
-    /// Sotuv IDsi (agar sotuv bo'lsa)
-    /// </summary>
+    // Sotuv IDsi 
     public int? SaleId { get; set; }
 
-    /// <summary>
-    /// To'lov IDsi (agar to'lov bo'lsa)
-    /// </summary>
+    // To'lov IDsi
     public int? PaymentId { get; set; }
 
-    /// <summary>
-    /// Qarz miqdori (sotuv uchun musbat)
-    /// </summary>
+    // Qarz miqdori 
     public decimal DebtAmount { get; set; }
 
-    /// <summary>
-    /// To'langan miqdor
-    /// </summary>
+    // To'langan miqdor
     public decimal PaidAmount { get; set; }
 
-    /// <summary>
-    /// To'lov usuli
-    /// </summary>
+    // To'lov usuli
     public Payment_Method? PaymentMethod { get; set; }
 
-    /// <summary>
-    /// Tranzaksiya sanasi
-    /// </summary>
+    // Tranzaksiya sanasi
     public DateTime Date { get; set; }
 
-    /// <summary>
-    /// Izoh
-    /// </summary>
+    // Izoh
     public string Note { get; set; }
 }
 
@@ -58,13 +40,9 @@ public class DebtTransactionModel
 /// </summary>
 public enum TransactionType
 {
-    /// <summary>
-    /// Sotuv - qarz qo'shiladi
-    /// </summary>
+    // Sotuv
     Sale,
 
-    /// <summary>
-    /// To'lov - qarz kamayadi
-    /// </summary>
+    // To'lov 
     Payment
 }

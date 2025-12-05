@@ -12,7 +12,7 @@ namespace Application.Services.Impl;
 public class EnumService : IEnumService
 {
     /// <summary>
-    /// Barcha Unit (o'lchov birligi) qiymatlarini olish
+    /// Barcha Unit qiymatlarini olish
     /// </summary>
     public ApiResult<List<EnumValueModel>> GetUnits()
     {
@@ -29,7 +29,7 @@ public class EnumService : IEnumService
     }
 
     /// <summary>
-    /// Barcha Role (foydalanuvchi rollari) qiymatlarini olish
+    /// Barcha Role qiymatlarini olish
     /// </summary>
     public ApiResult<List<EnumValueModel>> GetRoles()
     {
@@ -46,7 +46,7 @@ public class EnumService : IEnumService
     }
 
     /// <summary>
-    /// Barcha Payment_Method (to'lov usullari) qiymatlarini olish
+    /// Barcha Payment_Method  qiymatlarini olish
     /// </summary>
     public ApiResult<List<EnumValueModel>> GetPaymentMethods()
     {
@@ -90,7 +90,7 @@ public class EnumService : IEnumService
     }
 
     /// <summary>
-    /// Enum qiymatining tavsifini olish (XML summary dan)
+    /// Enum qiymatining tavsifini olish 
     /// </summary>
     private string GetEnumDescription(Type enumType, string enumName)
     {

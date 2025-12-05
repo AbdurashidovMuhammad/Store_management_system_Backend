@@ -5,43 +5,27 @@ namespace Application.Models.Debts;
 /// </summary>
 public class PaymentResponseModel
 {
-    /// <summary>
-    /// To'lov IDsi
-    /// </summary>
+    // To'lov IDsi
     public int Id { get; set; }
 
-    /// <summary>
-    /// Mijoz IDsi
-    /// </summary>
+    // Mijoz IDsi
     public int CustomerId { get; set; }
 
-    /// <summary>
-    /// Mijoz ismi
-    /// </summary>
+    // Mijoz ismi
     public string CustomerName { get; set; }
 
-    /// <summary>
-    /// Sotuv IDsi
-    /// </summary>
+    // Sotuv IDsi
     public int SaleId { get; set; }
 
-    /// <summary>
-    /// To'lov miqdori
-    /// </summary>
+    // To'lov miqdori
     public decimal Amount { get; set; }
 
-    /// <summary>
-    /// To'lov sanasi
-    /// </summary>
+    // To'lov sanasi
     public DateTime PaymentDate { get; set; }
 
-    /// <summary>
-    /// Izoh
-    /// </summary>
+    // Izoh
     public string Note { get; set; }
 
-    /// <summary>
-    /// To'lovdan keyin qolgan qarz
-    /// </summary>
+    // To'lovdan keyin qolgan qarz
     public decimal RemainingDebt { get; set; }
 }

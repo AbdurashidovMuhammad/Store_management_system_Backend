@@ -1,6 +1,7 @@
 ﻿using Application.Helpers.GenerateJwt;
 using Application.Helpers.PasswordHashers;
 using Application.Models;
+using Application.Models.Customers;
 using Application.Models.Users;
 using Core.Entities;
 using Core.Enums;
@@ -59,24 +60,33 @@ public class UserService : IUserService
     {
         try
         {
-            // Userni email bo'yicha topish
+            // Debug: Kiruvchi ma'lumotlarni log qilamiz
+            System.Diagnostics.Debug.WriteLine($"Login attempt - Email: {model.Email}");
+
+            // Userni email bo'yicha topish (case-insensitive)
             var user = await _context.Users
-                .FirstOrDefaultAsync(u => u.Email == model.Email);
+                .FirstOrDefaultAsync(u => u.Email.Equals(model.Email, StringComparison.OrdinalIgnoreCase));
 
             if (user == null)
             {
+                System.Diagnostics.Debug.WriteLine($"User not found with email: {model.Email}");
                 return ApiResult<UserLoginResponseModel>.Failure(
                     new[] { "Email yoki parol noto'g'ri" });
             }
+
+            System.Diagnostics.Debug.WriteLine($"User found - ID: {user.Id}, Email: {user.Email}, Role: {user.Role}");
 
             // Parolni tekshirish
             var isPasswordValid = _passwordHasher.VerifyPassword(model.Password, user.Password_Hash);
 
             if (!isPasswordValid)
             {
+                System.Diagnostics.Debug.WriteLine($"Password verification failed for user: {user.Email}");
                 return ApiResult<UserLoginResponseModel>.Failure(
                     new[] { "Email yoki parol noto'g'ri" });
             }
+
+            System.Diagnostics.Debug.WriteLine($"Password verified successfully for user: {user.Email}");
 
             // Agar user uchun Customer mavjud bo'lmasa, yaratish
             var existingCustomer = await _context.Customers
@@ -97,7 +107,7 @@ public class UserService : IUserService
             // Refresh token yaratish
             var refreshToken = _jwtTokenHandler.GenerateRefreshToken();
 
-            // Access token yaratish (refresh token session token sifatida ishlatiladi)
+            // Access token yaratish 
             var accessToken = _jwtTokenHandler.GenerateAccessToken(user, refreshToken);
 
             // Response qaytarish
@@ -183,6 +193,39 @@ public class UserService : IUserService
         {
             return ApiResult<UserGetModel>.Failure(
                 new[] { $"Userni olishda xatolik: {ex.Message}" });
+        }
+    }
+
+    /// <summary>
+    /// Barcha customerlarni olish
+    /// </summary>
+    public async Task<ApiResult<List<CustomerResponseModel>>> GetAllCustomersAsync()
+    {
+        try
+        {
+            // Barcha customerlarni database dan olish
+            var customers = await _context.Customers
+                .Include(c => c.User)
+                .OrderBy(c => c.Id)
+                .ToListAsync();
+
+            // Customer entitylarini response modelga mapping qilish
+            var customerResponseList = customers.Select(c => new CustomerResponseModel
+            {
+                Id = c.Id,
+                UserId = c.UserId,
+                Name = c.Name ?? c.User?.Name, // Agar Customer Name bo'sh bo'lsa, User Name ni olish
+                Phone = c.Phone,
+                Address = c.Address,
+                Total_Debt = c.Total_Debt
+            }).ToList();
+
+            return ApiResult<List<CustomerResponseModel>>.Success(customerResponseList);
+        }
+        catch (Exception ex)
+        {
+            return ApiResult<List<CustomerResponseModel>>.Failure(
+                new[] { $"Customerlarni olishda xatolik: {ex.Message}" });
         }
     }
 

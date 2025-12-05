@@ -8,18 +8,12 @@ namespace Application.Services;
 /// </summary>
 public interface ISaleService
 {
-    /// <summary>
-    /// Yangi sotuv yaratish
-    /// </summary>
+    // Yangi sotuv yaratish
     Task<ApiResult<SaleCreateResponseModel>> CreateSaleAsync(SaleCreateModel model);
 
-    /// <summary>
-    /// Barcha sotuvlar ro'yxatini olish
-    /// </summary>
+    // Barcha sotuvlar ro'yxatini olish
     Task<ApiResult<List<SaleResponseModel>>> GetAllSalesAsync(DateTime? startDate = null, DateTime? endDate = null, int? customerId = null);
 
-    /// <summary>
-    /// ID bo'yicha bitta sotuvni olish
-    /// </summary>
+    // ID bo'yicha bitta sotuvni olish
     Task<ApiResult<SaleResponseModel>> GetSaleByIdAsync(int saleId);
 }

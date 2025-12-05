@@ -8,42 +8,30 @@ namespace Application.Models.Sale;
 /// </summary>
 public class SaleCreateModel
 {
-    /// <summary>
-    /// Sotuvchi (User) ID raqami
-    /// </summary>
+    // Sotuvchi ID raqami
     [Required(ErrorMessage = "Sotuvchi ID majburiy")]
     [Range(1, int.MaxValue, ErrorMessage = "Sotuvchi ID 1 dan katta bo'lishi kerak")]
     public int User_Id { get; set; }
 
-    /// <summary>
-    /// Xaridor ID raqami (ixtiyoriy)
-    /// </summary>
+    // Xaridor ID raqami 
     [Range(1, int.MaxValue, ErrorMessage = "Xaridor ID noto'g'ri")]
     public int? Customer_Id { get; set; }
 
-    /// <summary>
-    /// Sotilayotgan mahsulotlar ro'yxati
-    /// </summary>
+    // Sotilayotgan mahsulotlar ro'yxati
     [Required(ErrorMessage = "Mahsulotlar ro'yxati majburiy")]
     [MinLength(1, ErrorMessage = "Kamida 1 ta mahsulot bo'lishi kerak")]
     public List<SaleItemCreateModel> Items { get; set; }
 
-    /// <summary>
-    /// To'langan summa
-    /// </summary>
+    // To'langan summa
     [Required(ErrorMessage = "To'langan summa majburiy")]
     [Range(0, double.MaxValue, ErrorMessage = "To'langan summa 0 dan kichik bo'lmasligi kerak")]
     public decimal Paid_Amount { get; set; }
 
-    /// <summary>
-    /// To'lov usuli (naqd, karta, transfer)
-    /// </summary>
+    // To'lov usuli 
     [Required(ErrorMessage = "To'lov usuli majburiy")]
     public Payment_Method Payment_Method { get; set; }
 
-    /// <summary>
-    /// Qo'shimcha izoh (ixtiyoriy)
-    /// </summary>
+    // Qo'shimcha izoh 
     [MaxLength(500, ErrorMessage = "Izoh 500 belgidan oshmasligi kerak")]
     public string? Note { get; set; }
 }

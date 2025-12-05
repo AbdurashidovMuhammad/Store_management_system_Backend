@@ -5,18 +5,12 @@ namespace Application.Models.Enums;
 /// </summary>
 public class EnumValueModel
 {
-    /// <summary>
-    /// Enum qiymati (raqam)
-    /// </summary>
+    // Enum qiymati 
     public int Value { get; set; }
 
-    /// <summary>
-    /// Enum nomi (string)
-    /// </summary>
+    // Enum nomi 
     public string Name { get; set; }
 
-    /// <summary>
-    /// Enum tavsifi (agar mavjud bo'lsa)
-    /// </summary>
+    // Enum tavsifi 
     public string Description { get; set; }
 }

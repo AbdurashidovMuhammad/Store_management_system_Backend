@@ -20,9 +20,7 @@ public static class ApplicationDependencyInjection
         return services;
     }
 
-    /// <summary>
-    /// Barcha servislarni DI ga qo'shish
-    /// </summary>
+    // Barcha servislarni DI ga qo'shish
     private static void AddServices(this IServiceCollection services)
     {
         services.AddScoped<IUserService, UserService>();
@@ -35,9 +33,7 @@ public static class ApplicationDependencyInjection
         services.AddScoped<IEnumService, EnumService>();
     }
 
-    /// <summary>
-    /// Helper classlarni DI ga qo'shish
-    /// </summary>
+    // Helper classlarni DI ga qo'shish
     private static void AddHelpers(this IServiceCollection services)
     {
         services.AddScoped<IPasswordHasher, PasswordHasher>();

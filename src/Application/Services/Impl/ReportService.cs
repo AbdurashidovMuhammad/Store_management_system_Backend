@@ -34,7 +34,7 @@ public class ReportService : IReportService
                 .Where(s => s.Sale_Date >= startDate && s.Sale_Date <= endDate)
                 .ToListAsync();
 
-            // Oydagi barcha xaridlarni (purchases) olish
+            // Oydagi barcha xaridlarni olish
             var purchases = await _context.Purchases
                 .Where(p => p.Purchase_Date >= startDate && p.Purchase_Date <= endDate)
                 .ToListAsync();
@@ -45,10 +45,10 @@ public class ReportService : IReportService
                 .Where(si => saleIds.Contains(si.SaleId))
                 .SumAsync(si => si.Quantity);
 
-            // Umumiy daromadni hisoblash (sotuvlar summasi)
+            // Umumiy daromadni hisoblash
             decimal totalRevenue = sales.Sum(s => s.Total_Amount);
 
-            // Umumiy xarajatni hisoblash (xaridlar summasi)
+            // Umumiy xarajatni hisoblash
             decimal totalExpenses = purchases.Sum(p => p.Total_Cost);
 
             // Sof foydani hisoblash

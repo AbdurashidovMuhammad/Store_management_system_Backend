@@ -8,24 +8,12 @@ namespace Application.Services;
 /// </summary>
 public interface IDebtService
 {
-    /// <summary>
-    /// Mijoz qarzlarini olish
-    /// </summary>
-    /// <param name="customerId">Mijoz IDsi</param>
-    /// <returns>Mijozning qarz ma'lumotlari va tranzaksiyalar tarixi</returns>
+    // Mijoz qarzlarini olish
     Task<ApiResult<CustomerDebtResponseModel>> GetCustomerDebtsAsync(int customerId);
 
-    /// <summary>
-    /// Mijoz qarziga to'lov qilish
-    /// </summary>
-    /// <param name="customerId">Mijoz IDsi</param>
-    /// <param name="model">To'lov ma'lumotlari</param>
-    /// <returns>To'lov natijasi</returns>
+    // Mijoz qarziga to'lov qilish
     Task<ApiResult<PaymentResponseModel>> CreatePaymentAsync(int customerId, PaymentCreateModel model);
 
-    /// <summary>
-    /// Barcha qarzdor mijozlar ro'yxatini olish
-    /// </summary>
-    /// <returns>Qarzdor mijozlar ro'yxati</returns>
+    // Barcha qarzdor mijozlar ro'yxatini olish
     Task<ApiResult<List<CustomerDebtResponseModel>>> GetAllDebtorsAsync();
 }

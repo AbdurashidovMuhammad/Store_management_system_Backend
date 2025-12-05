@@ -7,53 +7,33 @@ namespace Core.Entities;
 /// </summary>
 public class Product
 {
-    /// <summary>
-    /// Mahsulotning unikal identifikatori (ID)
-    /// </summary>
+    // ID
     public int Id { get; set; }
 
-    /// <summary>
-    /// Mahsulot nomi (masalan: "Samsung Galaxy S24", "Coca-Cola 1.5L")
-    /// </summary>
+    // Mahsulot nomi 
     public string Name { get; set; }
 
-    /// <summary>
-    /// Mahsulot kategoriyasi ID si (Foreign Key - Categories jadvaliga bog'lanadi)
-    /// </summary>
+    // Mahsulot kategoriyasi ID si 
     public int CategoryId { get; set; }
 
-    /// <summary>
-    /// Mahsulotning sotib olingan narxi (zakupka narxi)
-    /// </summary>
+    // Mahsulotning sotib olingan narxi 
     public decimal Buy_Price { get; set; }
 
-    /// <summary>
-    /// Mahsulotning sotish narxi (chegirma narxi)
-    /// </summary>
+    // Mahsulotning sotish narxi 
     public decimal Sell_Price { get; set; }
 
-    /// <summary>
-    /// Omborda mavjud mahsulot miqdori (dona, kg, litr va hokazo)
-    /// </summary>
+    // Omborda mavjud mahsulot miqdori (dona, kg, litr)
     public int Stock_Quantity { get; set; }
 
-    /// <summary>
-    /// O'lchov birligi (Dona, Kg, Litr, Metr, Quti, Paket, Shisha, Gramm, Oram, Juft)
-    /// </summary>
+    // O'lchov birligi (Dona, Kg, Litr)
     public Unit Unit { get; set; }
 
-    /// <summary>
-    /// Mahsulot yaratilgan vaqt (UTC)
-    /// </summary>
+    // Mahsulot yaratilgan vaqt 
     public DateTime Created_At { get; set; }
 
-    /// <summary>
-    /// Mahsulot oxirgi yangilangan vaqt (UTC)
-    /// </summary>
+    // Mahsulot oxirgi yangilangan vaqt 
     public DateTime Updated_At { get; set; }
 
-    /// <summary>
-    /// Mahsulot kategoriyasi (Navigation Property)
-    /// </summary>
+    // Mahsulot kategoriyasi (Navigation Property)
     public Category Category { get; set; }
 }
