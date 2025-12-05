@@ -65,7 +65,7 @@ public class UserService : IUserService
 
             // Userni email bo'yicha topish (case-insensitive)
             var user = await _context.Users
-                .FirstOrDefaultAsync(u => u.Email.Equals(model.Email, StringComparison.OrdinalIgnoreCase));
+                .FirstOrDefaultAsync(u => u.Email.ToLower() == model.Email.ToLower());
 
             if (user == null)
             {
